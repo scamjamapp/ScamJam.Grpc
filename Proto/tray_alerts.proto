@@ -7,11 +7,11 @@ option csharp_namespace = "ScamJam.Grpc";
 import "google/protobuf/empty.proto";
 
 service ExecAlerts {
-  rpc Exec(stream ExecAlert) returns (TrayReply);
+  rpc Exec(stream ExecAlert) returns (google.protobuf.Empty);
 }
 
 service DnsAlerts {
-  rpc Ui(stream DnsAlert) returns (TrayReply);
+  rpc Ui(stream DnsAlert) returns (google.protobuf.Empty);
 }
 
 
@@ -36,7 +36,7 @@ message ExecAlert {
 }
 
 
-enum TrayUserResponse {
+/*enum TrayUserResponse {
   ACKNOWLEDGE = 0;
   ALLOW_ONCE = 1;
   ALLOW_ADD_ALLOWLIST = 2;
@@ -45,4 +45,4 @@ enum TrayUserResponse {
 
 message TrayReply {
   TrayUserResponse user_response = 1;
-}
+}*/
