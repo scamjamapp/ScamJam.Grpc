@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package scamjam.v1;
+
+option csharp_namespace = "ScamJam.Grpc";
+
+import "google/protobuf/empty.proto";
+
+import "google/protobuf/timestamp.proto";
+
+service ScamJamDns { rpc ReportBlocked(BlockedDomain) returns (google.protobuf.Empty); }
+service ScamJamUi  { rpc GetAlerts(GetAlertsRequest) returns (GetAlertsReply); }
+
+enum Category {           
+  CATEGORY_UNSPECIFIED = 0;
+  CATEGORY_TIF = 1;
+  CATEGORY_POPUP = 2;
+  CATEGORY_DYN_DNS = 3;
+  CATEGORY_NRD = 4;
+  CATEGORY_TLD = 5;
+  CATEGORY_REMOTE = 6;
+}
+
+message BlockedDomain { 
+  string hostname = 1; 
+  Category category = 2; 
+}
+
+message GetAlertsRequest {
+  uint64 epoch = 1;
+  uint64 after_id = 2; 
+}
+
+message GetAlertsReply {
+  uint64 epoch = 1;
+  repeated Alert alerts = 2;
+  }
+
+message Alert {
+  uint64 id = 1;
+  string hostname = 2;
+  Category category = 3;
+  uint32 count = 4;
+  google.protobuf.Timestamp first_seen = 5; 
+}

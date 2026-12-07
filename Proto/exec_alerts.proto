@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package scamjam.v1;
+
+option csharp_namespace = "ScamJam.Grpc";
+
+import "google/protobuf/empty.proto";
+
+import "google/protobuf/timestamp.proto";
+
+service ScamJamUi  { rpc GetAlerts(GetAlertsRequest) returns (GetAlertsReply); }
+
+message GetAlertsRequest {
+  uint64 epoch = 1;
+  uint64 after_id = 2; 
+}
+
+message GetAlertsReply {
+  uint64 epoch = 1;
+  repeated Alert alerts = 2;
+  }
+
+message Alert {
+  uint64 id = 1;
+  string name = 2;
+  string filename = 3;
+  bool is_installed = 4;
+  optional string portable_app_path = 5
+  optional string installer_file_path = 6;
+  uint32 count = 7;
+  google.protobuf.Timestamp first_seen = 8; 
+}
